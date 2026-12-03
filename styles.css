@@ -41,12 +41,12 @@ body {
 .menu-button { 
     /* TODO: native button appearance, focus, and comfortable target. */
     background-color: #AAB7A1;
-    padding: .25rem;
+    padding: .26rem;
 }
 .menu-button:focus-visible { 
     /* TODO: native button appearance, focus, and comfortable target. */
     background-color: #4A4035;
-    padding: .5rem;
+    padding: .6rem;
 }
 .nav-list { 
     list-style:none; 
@@ -64,13 +64,13 @@ body {
 /* TODO: hover, focus-visible, active, and aria-current styles. */
 /* Change colors*/
 .nav-list a:hover {
-    background-color: red;
-}
-.nav-list a:focus-visible{
     background-color: blue;
 }
+.nav-list a:focus-visible{
+    background-color: red;
+}
 .nav-list a:active{
-    background-color: #191919;
+    background-color: black;
 }
 /* TODO: hide only the enhanced, collapsed narrow list. */
 
