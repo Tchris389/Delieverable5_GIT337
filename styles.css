@@ -1,0 +1,97 @@
+:root { 
+    --brand:#e5cca4; 
+    --accent:#ffc627; 
+    --ink:#191919; 
+    --paper:#fff8ed; 
+    --surface:#f1f1f1; 
+    --max:70rem; 
+    --space:1rem;
+ }
+* { 
+    box-sizing:border-box; 
+}
+body { 
+    margin:0; 
+    color:var(--ink); 
+    background:var(--paper); 
+    font:1rem/1.5 Arial,sans-serif; 
+}
+.skip-link { 
+    position:absolute; 
+    left:.5rem; 
+    top:-6rem; 
+    z-index:20; 
+    background:var(--paper); 
+    color:var(--ink); 
+    padding:.75rem; 
+}
+.skip-link:focus { 
+    top:.5rem; 
+}
+.site-header { 
+    background:var(--brand); 
+    color:var(--paper); 
+    padding:var(--space); 
+}
+.brand { 
+    color:inherit; 
+    font-size:1.25rem; 
+    font-weight:700; 
+}
+.menu-button { 
+    /* TODO: native button appearance, focus, and comfortable target. */
+    background-color: #AAB7A1;
+    padding: .25rem;
+}
+.menu-button:focus-visible { 
+    /* TODO: native button appearance, focus, and comfortable target. */
+    background-color: #4A4035;
+    padding: .5rem;
+}
+.nav-list { 
+    list-style:none; 
+    margin:.75rem 0 0; 
+    padding:0; 
+    
+}
+.nav-list a { 
+    display:block; 
+    color:var(--paper); 
+    padding:.75rem; 
+    text-decoration:none; 
+}
+
+/* TODO: hover, focus-visible, active, and aria-current styles. */
+/* Change colors*/
+.nav-list a:hover {
+    background-color: red;
+}
+.nav-list a:focus-visible{
+    background-color: blue;
+}
+.nav-list a:active{
+    background-color: #191919;
+}
+/* TODO: hide only the enhanced, collapsed narrow list. */
+
+main, footer { 
+    width:min(100% - 2rem,var(--max)); 
+    margin-inline:auto; 
+}
+main { 
+    min-height:55vh; 
+    padding-block:2rem; 
+}
+
+@media screen and (width >= 26rem) {
+    .nav-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+    
+    .menu-button{
+        display: none;
+    }
+}
+
+

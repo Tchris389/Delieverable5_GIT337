@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Navigation Plan and Evidence</title>
+        <style>body{max-width:75rem;margin:auto;padding:1rem;font:1rem/1.5 Arial,sans-serif}
+        h1,h2{color:#8c1d40}
+        table{width:100%;border-collapse:collapse}
+        th,td{border:1px solid #999;padding:.55rem;text-align:left;vertical-align:top}
+        th{background:#8c1d40;color:#fff}
+        </style>
+        </head>
+        <body>
+<h1>Navigation Plan and Evidence</h1>
+
+<p>
+    <strong>Student:</strong> Chris Thomas
+    &nbsp;
+    <strong>Site:</strong> Basin Public Transportation - City transportation information and rider support
+</p>
+
+<h2>1. Priority tasks and content inventory</h2>
+
+<ol>
+    <li>Find route and schedule information.</li>
+    <li>Locate bus stops and fare information.</li>
+    <li>Get support or check service alerts.</li>
+</ol>
+
+<table>
+    <tr>
+        <th>Destination</th>
+        <th>Final label</th>
+        <th>Order/group rationale</th>
+    </tr>
+    <tr>
+        <td>Homepage</td>
+        <td>Home</td>
+        <td>Provides a starting point and overview of the transportation system.</td>
+    </tr>
+    <tr>
+        <td>Routes</td>
+        <td>Routes &amp; Schedules</td>
+        <td>Primary rider task and most commonly needed information.</td>
+    </tr>
+    <tr>
+        <td>Bus Locations</td>
+        <td>Bus Stops</td>
+        <td>Allows riders to find pickup and drop-off locations.</td>
+    </tr>
+    <tr>
+        <td>Fare Information</td>
+        <td>Fares &amp; Passes</td>
+        <td>Provides ticket, pass, and fare details.</td>
+    </tr>
+    <tr>
+        <td>Visitor Information</td>
+        <td>Visit</td>
+        <td>Contains general transit information for riders and visitors.</td>
+    </tr>
+    <tr>
+        <td>Announcements</td>
+        <td>Service Alerts</td>
+        <td>Provides important route changes and service disruptions.</td>
+    </tr>
+    <tr>
+        <td>Customer Assistance</td>
+        <td>Get Support</td>
+        <td>Provides contact and rider assistance resources.</td>
+    </tr>
+</table>
+
+<h2>2. Breakpoint evidence</h2>
+
+<p>
+    <strong>Method and widths tested:</strong>
+    The browser window was gradually resized from wide desktop widths to narrow mobile widths while observing navigation spacing, wrapping, and readability.
+</p>
+
+<p>
+    <strong>First content failure:</strong>
+    The navigation became cramped at approximately 415 pixels wide. Labels had less space available and readability began to decrease.
+</p>
+
+<p>
+    <strong>Chosen breakpoint in relative units:</strong>
+    26rem (approximately 416 pixels).
+</p>
+
+<p>
+    <strong>Long-label and zoom retest:</strong>
+    Longer navigation labels were tested at a 320px viewport and at 200% zoom. Labels wrapped correctly without clipping, overlap, or horizontal scrolling.
+</p>
+
+<h2>3. Interaction and failure test record</h2>
+
+<table>
+    <tr>
+        <th>Condition</th>
+        <th>Expected</th>
+        <th>Observed</th>
+        <th>Result and repair</th>
+    </tr>
+
+    <tr>
+        <td>Keyboard: button, Tab, Escape, focus</td>
+        <td>Users can open the menu, navigate links, close the menu with Escape, and keep visible focus.</td>
+        <td>Button worked correctly, Escape closed menu, focus returned to button.</td>
+        <td>Pass. No repair needed.</td>
+    </tr>
+
+    <tr>
+        <td>Pointer/touch targets</td>
+        <td>Links and button are easy to activate.</td>
+        <td>Navigation items had sufficient spacing and were easy to select.</td>
+        <td>Pass. No repair needed.</td>
+    </tr>
+
+    <tr>
+        <td>320px and breakpoint region</td>
+        <td>Navigation remains usable at narrow widths.</td>
+        <td>Menu operated correctly and labels remained readable.</td>
+        <td>Pass. No repair needed.</td>
+    </tr>
+
+    <tr>
+        <td>200% zoom</td>
+        <td>Content remains accessible and readable.</td>
+        <td>No overlap or clipping occurred.</td>
+        <td>Pass. No repair needed.</td>
+    </tr>
+
+    <tr>
+        <td>JavaScript unavailable</td>
+        <td>All navigation links remain visible and usable.</td>
+        <td>Links remained accessible without JavaScript.</td>
+        <td>Pass. No repair needed.</td>
+    </tr>
+
+    <tr>
+        <td>CSS unavailable / wide recovery</td>
+        <td>Content remains readable and navigation still functions.</td>
+        <td>Links remained available and the navigation recovered correctly when returning to the wide layout.</td>
+        <td>Pass. No repair needed.</td>
+    </tr>
+</table>
+
+<p>
+    <strong>Screenshot filenames and what each proves:</strong>
+    Screenshot 1 shows the wide-screen navigation layout. Screenshot 2 shows the narrow-screen menu disclosure pattern and responsive menu behavior.
+</p>
+
+<h2>4. Peer task test</h2>
+
+<p>
+    <strong>Tester relationship (no name needed):</strong>
+    Family member.
+</p>
+
+<p>
+    <strong>Two tasks attempted:</strong>
+    Find route and schedule information; find customer support information.
+</p>
+
+<p>
+    <strong>What the tester did or said:</strong>
+    The tester located both destinations without assistance and successfully used the navigation menu.
+</p>
+
+<p>
+    <strong>Change made or justified:</strong>
+    No changes were required because the tester completed both tasks successfully without coaching.
+</p>
+
+<h2>5. JavaScript code defense</h2>
+
+<p>
+    The JavaScript begins by selecting the menu button using the <code>button</code> variable and the navigation list using the <code>list</code> variable. The menu button is revealed when JavaScript loads and the navigation is initialized in a collapsed state for the narrow layout.
+</p>
+
+<p>
+    The <code>setMenuState()</code> function keeps the visible state of the menu synchronized with the <code>aria-expanded</code> attribute. When the menu opens, the navigation becomes visible and <code>aria-expanded</code> is set to true. When the menu closes, the navigation is hidden and <code>aria-expanded</code> is set to false.
+</p>
+
+<p>
+    A click event listener on the button toggles between the open and closed states. Because a native button element is used, Enter and Space key activation are automatically supported.
+</p>
+
+<p>
+    A keydown event listener monitors for the Escape key. When Escape is pressed while the menu is open, the menu closes and focus returns to the menu button using <code>button.focus()</code>.
+</p>
+
+<h2>6. AI disclosure</h2>
+
+<p>
+    <strong>Tool and purpose, or none:</strong>
+    Ai helped with minimal JavaScript an breakpoint
+</p>
+
+</body>
+</html>
